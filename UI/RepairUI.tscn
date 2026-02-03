@@ -1,0 +1,119 @@
+[gd_scene load_steps=3 format=3 uid="uid://ygm48gkh6cdj"]
+
+[ext_resource type="Script" uid="uid://bpbrofmc4qy86" path="res://UI/ui_layer.gd" id="1_33k4l"]
+
+[sub_resource type="Theme" id="Theme_33k4l"]
+
+[node name="RepairUi" type="CanvasLayer"]
+script = ExtResource("1_33k4l")
+
+[node name="StatsPanel" type="Panel" parent="."]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 226.0
+offset_bottom = 54.0
+
+[node name="MarginContainer" type="MarginContainer" parent="StatsPanel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="StatsLabel" type="Label" parent="StatsPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="MainPanel" type="Panel" parent="."]
+offset_left = 350.0
+offset_top = 50.0
+offset_right = 800.0
+offset_bottom = 600.0
+theme = SubResource("Theme_33k4l")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PanelInfoBox" type="Panel" parent="MainPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/VBoxContainer/PanelInfoBox"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="InfoLabel" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/PanelInfoBox/MarginContainer"]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+text = "Info voiture"
+
+[node name="ProgressBarContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="MainPanel/MarginContainer/VBoxContainer/ProgressBarContainer"]
+custom_minimum_size = Vector2(420, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0.9879487, 0.5731855, 1)
+step = 1.0
+
+[node name="HSeparator" type="HSeparator" parent="MainPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="RepairsLabelBox" type="HBoxContainer" parent="MainPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="RepairsLabel" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/RepairsLabelBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Réparations à faire:"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(420, 250)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="RepairList" type="VBoxContainer" parent="MainPanel/MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="HSeparator2" type="HSeparator" parent="MainPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="PayButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(420, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Payer et libérer"
+
+[node name="NotificationLabel" type="Label" parent="."]
+visible = false
+custom_minimum_size = Vector2(350, 40)
+offset_left = 400.0
+offset_top = 600.0
+offset_right = 440.0
+offset_bottom = 623.0
+theme_override_colors/font_color = Color(0.6908089, 0.690809, 7.70092e-07, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
